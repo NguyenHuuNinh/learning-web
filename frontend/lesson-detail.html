@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostgreSQL Course - Web With Me</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="learning-body">
+    <!-- TOP BAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="logo-notes">Web With Me</span>
+                <small>Learn with Ninh</small>
+            </a>
+            <div class="nav-actions">
+                <span class="progress-pill" id="progressText">0/16 Completed</span>
+                <a href="lessons.html" class="btn-primary">All Courses</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
+    <main class="workspace-container">
+        <div class="workspace-grid">
+            
+            <!-- CỘT TRÁI: HIỂN THỊ NỘI DUNG BÀI ĐỌC HOẶC TRẮC NGHIỆM -->
+            <section class="content-viewer" id="contentViewer">
+                <div class="welcome-banner">
+                    <span class="badge-light">BE-101 • DATABASE</span>
+                    <h1>Welcome to <span class="highlight-green">PostgreSQL</span> Fundamentals</h1>
+                    <p>Build a solid foundation in relational databases, SQL queries, and data modeling from scratch.</p>
+                    <div class="banner-stats">
+                        <span>📚 12 Sessions</span>
+                        <span>•</span>
+                        <span>📝 Reading & Quizzes</span>
+                    </div>
+                    <div class="banner-hint">
+                        👈 Select a session & lesson from the right sidebar to start learning
+                    </div>
+                </div>
+            </section>
+
+            <!-- CỘT PHẢI: DANH SÁCH 12 SESSION -> LESSON -> READING / QUIZ -->
+            <aside class="curriculum-sidebar">
+                <div class="sidebar-header">
+                    <h3>Course Content</h3>
+                </div>
+                <div class="sessions-list" id="sessionsList">
+                    <!-- JavaScript sẽ tự động render 12 Session vào đây -->
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- POPUP XÁC NHẬN NỘP BÀI -->
+    <div id="submitModal" class="quiz-modal-overlay hidden">
+        <div class="quiz-modal-card">
+            <div class="modal-icon-box">📋</div>
+            <h3>Submit Quiz?</h3>
+            <p id="modalSummaryText">You have answered 0/5 questions.</p>
+            <div class="modal-btn-row">
+                <button type="button" class="btn-modal-cancel" onclick="closeSubmitModal()">Keep Working</button>
+                <button type="button" class="btn-modal-confirm" onclick="confirmSubmitQuiz()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DỮ LIỆU 12 SESSION KHÓA POSTGRESQL
+        const courseData = [
+            {
+                id: "session-01",
+                title: "Session 01 - Database Overview - THEORY",
+                lessons: [
+                    {
+                        id: "s1-l1",
+                        title: "Lesson 01 - Introduction to Relational Database Management Systems",
+                        reading: {
+                            title: "Introduction to Relational Database Management Systems (RDBMS)",
+                            content: `
+                                <h3>What is a Relational Database Management System (RDBMS)?</h3>
+                                <p>Imagine you have a giant notebook filled with all your personal information, shopping lists, and contacts—yet there's no clear indexing or structure. Whenever you need to find a specific piece of data, you have to flip through every single page! That is exactly why <strong>Database Management Systems (DBMS)</strong> were created.</p>
+                                <p>Specifically, an <strong>RDBMS</strong> is software that allows you to create, manage, and interact with a <strong>relational database</strong>. "Relational" might sound academic, but it simply means data is organized into neat, structured tables—just like spreadsheets in Excel—consisting of <strong>rows</strong> and <strong>columns</strong>:</p>
+                                <ul>
+                                    <li><strong>Table:</strong> Like a worksheet in Excel, storing information about a single entity (e.g., <code>Students</code>, <code>Courses</code>).</li>
+                                    <li><strong>Column (Attribute):</strong> Represents a property of that entity (e.g., <code>student_id</code>, <code>full_name</code>, <code>birth_date</code>).</li>
+                                    <li><strong>Row (Record):</strong> A single entry in the table containing data for one specific instance (e.g., one student's full details).</li>
+                                </ul>
+                                <p>The magic of this model lies in its ability to <strong>link (relate)</strong> tables together using <strong>Keys</strong>, allowing you to combine data from multiple tables cleanly and efficiently.</p>
+
+                                <h3>Why is the Relational Model So Popular?</h3>
+                                <p>Proposed by Edgar F. Codd in 1970, the relational model revolutionized data storage thanks to three core strengths:</p>
+
+                                <h4>1. Data Integrity & Consistency (ACID)</h4>
+                                <p>Think of ACID as the "guardian" of your data. Relational databases strictly enforce four properties to guarantee reliable transactions:</p>
+                                <ul>
+                                    <li><strong>Atomicity:</strong> A transaction is "all or nothing." If you transfer money from Account A to Account B and an error occurs midway, the entire transaction rolls back so no money disappears.</li>
+                                    <li><strong>Consistency:</strong> Data must remain valid before and after every transaction, obeying all defined rules and constraints.</li>
+                                    <li><strong>Isolation:</strong> Concurrent transactions do not interfere with one another; each executes as if it were running alone.</li>
+                                    <li><strong>Durability:</strong> Once a transaction is committed, its changes are permanently saved—even if the power goes out or the server crashes immediately after.</li>
+                                </ul>
+
+                                <h4>2. Expressive Query Language (SQL)</h4>
+                                <p>To interact with an RDBMS, we use <strong>SQL (Structured Query Language)</strong>—a standardized, human-readable language for defining, querying, updating, and managing data. For example, finding a student named 'Ninh' takes just one clean query:</p>
+                                <img src="ls1-sql.png" alt="SQL Query Ninh" style="max-width: 360px; width: 100%; border-radius: 10px; margin: 16px 0; display: block;">
+
+                                <h4>3. Flexibility & Scalability</h4>
+                                <p>The relational model makes it effortless to add new columns, create new tables, or establish new relationships as your application grows—without breaking existing data structures.</p>
+
+                                <h3>Popular RDBMS Platforms</h3>
+                                <p>In the database ecosystem, you have several battle-tested choices, each with its own strengths:</p>
+                                <ul>
+                                    <li><strong>PostgreSQL:</strong> Known as the "world's most advanced open-source relational database." PostgreSQL stands out with rich features like native JSON/JSONB support, Full-Text Search, and strict SQL compliance—making it a top choice for <strong>Spring Boot</strong> backends.</li>
+                                    <li><strong>MySQL:</strong> The world's most popular open-source RDBMS, widely used in web applications (especially alongside PHP, WordPress, and Java).</li>
+                                    <li><strong>Microsoft SQL Server:</strong> Developed by Microsoft, known for deep integration with .NET and Windows enterprise environments.</li>
+                                    <li><strong>Oracle Database:</strong> The "heavyweight" choice for massive enterprise systems requiring extreme scalability and high availability—though at a high licensing cost.</li>
+                                    <li><strong>SQLite:</strong> A lightweight, serverless, self-contained SQL engine ideal for mobile apps, IoT devices, and local prototyping.</li>
+                                </ul>
+
+                                <h3>When Should You Use an RDBMS?</h3>
+                                <p>While NoSQL databases (like MongoDB or Redis) have their place, an RDBMS is the best choice when:</p>
+                                <ul>
+                                    <li>Your data has a clear structure and complex relationships (e.g., student management, banking, e-commerce platforms).</li>
+                                    <li>You require strict data integrity and ACID transactions (especially in finance and accounting).</li>
+                                    <li>You need complex analytical queries joining data across multiple sources.</li>
+                                </ul>
+
+                                <h3>Summary</h3>
+                                <p>Understanding RDBMS is not just about learning a piece of technology—it is about mastering how to organize and think about data logically and systematically. This foundation will empower you to build robust, scalable software applications in the future.</p>
+                            `,
+                            reflectionQuestions: [
+                                {
+                                    question: "Briefly explain why the Consistency property in ACID is important in a relational database.",
+                                    sampleAnswer: `
+                                        <ul style="margin: 6px 0 0; padding-left: 20px;">
+                                            <li>The <strong>Consistency</strong> property is important because it ensures that data always complies with predefined rules and constraints. This prevents invalid data from being written into the database, helping maintain the accuracy and integrity of information across every transaction.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    question: "Based on the reading, name two scenarios where choosing an RDBMS is the best decision.",
+                                    sampleAnswer: `
+                                        <ul style="margin: 6px 0 0; padding-left: 20px;">
+                                            <li>Two scenarios where choosing an RDBMS is most suitable:
+                                                <ol style="margin-top: 6px; padding-left: 20px;">
+                                                    <li>When data has a <strong>clear structure</strong> and involves many <strong>complex relationships</strong> with each other (for example: a university management system with linked tables for Students, Subjects, and Classes).</li>
+                                                    <li>When the application has <strong>high requirements for data integrity and accuracy</strong>, such as financial, banking, or accounting systems.</li>
+                                                </ol>
+                                            </li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    question: "According to the article, what is the key difference between PostgreSQL and SQLite?",
+                                    sampleAnswer: `
+                                        <ul style="margin: 6px 0 0; padding-left: 20px;">
+                                            <li>The fundamental differences according to the article:
+                                                <ul style="margin-top: 6px; padding-left: 20px; list-style-type: circle;">
+                                                    <li><strong>PostgreSQL</strong> is a <strong>powerful, open-source object-relational database management system operating on a client-server model</strong>, suitable for large applications requiring advanced features and high scalability.</li>
+                                                    <li><strong>SQLite</strong> is a <strong>compact, self-contained, serverless C library</strong>, ideal for smaller applications such as mobile apps, desktop software, or embedded devices that need a simple storage solution.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    `
+                                }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                question: "What is the key characteristic of a Relational Database Management System (RDBMS)?",
+                                options: [
+                                    "A. Data is stored in plain text files.",
+                                    "B. Data is organized into tables consisting of rows and columns.",
+                                    "C. All data is encrypted.",
+                                    "D. Data can only be queried using the Python programming language."
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "Which property in ACID ensures that once a transaction is committed, its data will not be lost even if the system crashes?",
+                                options: [
+                                    "A. Atomicity",
+                                    "B. Consistency",
+                                    "C. Isolation",
+                                    "D. Durability"
+                                ],
+                                answer: 3
+                            },
+                            {
+                                question: "Which language is most commonly used to interact with relational databases?",
+                                options: [
+                                    "A. HTML",
+                                    "B. Python",
+                                    "C. SQL (Structured Query Language)",
+                                    "D. C++"
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "Which database management system below is known for being lightweight, serverless, and ideal for mobile applications?",
+                                options: [
+                                    "A. PostgreSQL",
+                                    "B. SQL Server",
+                                    "C. Oracle",
+                                    "D. SQLite"
+                                ],
+                                answer: 3
+                            },
+                            {
+                                question: "\"Every transaction must either succeed completely or fail completely, with no intermediate state.\" Which ACID property does this describe?",
+                                options: [
+                                    "A. Atomicity",
+                                    "B. Consistency",
+                                    "C. Isolation",
+                                    "D. Durability"
+                                ],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l2",
+                        title: "Lesson 02 - Entity-Relationship Model",
+                        reading: {
+                            title: "Entity-Relationship Model (ERM) & ERD",
+                            content: `
+                                <h3>What is an Entity-Relationship Model (ERM)?</h3>
+                                <p>An <strong>Entity-Relationship Model (ERM)</strong> is a conceptual-level data model used to describe and visualize the structure of a database. It does not care which specific DBMS will be used for deployment (PostgreSQL, MySQL, or SQL Server), focusing instead on defining the core building blocks of data and business logic.</p>
+                                <p>Proposed by Peter Chen in 1976, this model has become an indispensable tool for system analysts, data architects, and software developers.</p>
+
+                                <h3>Core Components of an ERD</h3>
+                                <p>Every ERD is built from three fundamental "building blocks." Let's explore each one:</p>
+
+                                <h4>1. Entity</h4>
+                                <ul>
+                                    <li><strong>What is it?</strong> An entity is a real-world object, concept, or thing about which we want to store information. It is typically a <strong>noun</strong>.</li>
+                                    <li><strong>Examples:</strong> <code>Student</code>, <code>Teacher</code>, <code>Course</code>, <code>Order</code>, <code>Product</code>.</li>
+                                    <li><strong>ERD Symbol:</strong> A <strong>rectangle</strong> with the entity name inside.</li>
+                                </ul>
+                                <img src="ls2-sql1.png" alt="ERD Entity Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h4>2. Attribute</h4>
+                                <ul>
+                                    <li><strong>What is it?</strong> An attribute is a characteristic or property of an entity that helps describe it in greater detail.</li>
+                                    <li><strong>Examples:</strong> The <code>Student</code> entity has attributes such as <code>StudentID</code>, <code>FullName</code>, <code>BirthDate</code>, and <code>Address</code>.</li>
+                                    <li><strong>ERD Symbol:</strong> An <strong>oval (ellipse)</strong> connected to its entity.</li>
+                                </ul>
+                                <p>Among all attributes, there is one particularly critical type:</p>
+                                <ul>
+                                    <li><strong>Primary Key:</strong> One or more attributes used to <strong>uniquely identify</strong> each record within an entity. For example, <code>StudentID</code> is the primary key of <code>Student</code> because no two students share the same ID. A primary key guarantees that data is never duplicated.</li>
+                                    <li><strong>ERD Symbol:</strong> The attribute name is <strong>underlined</strong> inside the oval.</li>
+                                </ul>
+                                <img src="ls2-sql2.png" alt="Student Entity Attributes Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h4>3. Relationship</h4>
+                                <ul>
+                                    <li><strong>What is it?</strong> The "glue" of the model—a relationship describes links and interactions between two or more entities. It is typically a <strong>verb</strong>.</li>
+                                    <li><strong>Examples:</strong> <code>Student</code> <em>enrolls in</em> <code>Course</code>. <code>Teacher</code> <em>teaches</em> <code>Class</code>. <code>Customer</code> <em>places</em> <code>Order</code>.</li>
+                                    <li><strong>ERD Symbol:</strong> A <strong>diamond</strong> connecting related entities together.</li>
+                                </ul>
+                                <img src="ls2-sql3.png" alt="ERD Relationship Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>Relationship Cardinality</h3>
+                                <p>This is the "smart" part of the blueprint, defining the numerical rules of a relationship. "Cardinality" specifies how many instances of one entity can be associated with instances of another entity.</p>
+                                <p>There are three common types of cardinality:</p>
+
+                                <h4>1. One-to-One (1:1)</h4>
+                                <p>Each instance of Entity A can link to <strong>at most one</strong> instance of Entity B, and vice versa.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> A <code>Country</code> has only one <code>Capital</code>, and a <code>Capital</code> is the capital of only one <code>Country</code>.</li>
+                                </ul>
+
+                                <h4>2. One-to-Many (1:N)</h4>
+                                <p>Each instance of Entity A can link to <strong>many</strong> instances of Entity B, whereas each instance of Entity B links to only one instance of Entity A.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> A <code>Class</code> has many <code>Students</code>, while each <code>Student</code> belongs to only one <code>Class</code>. <em>(This is the most common relationship type)</em>.</li>
+                                </ul>
+
+                                <h4>3. Many-to-Many (N:N)</h4>
+                                <p>Each instance of Entity A can link to <strong>many</strong> instances of Entity B, and vice versa.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> A <code>Student</code> can enroll in many <code>Courses</code>, and a <code>Course</code> can be enrolled in by many <code>Students</code>.</li>
+                                </ul>
+                                <p><strong>Important Note:</strong> In practice, when implementing a relational database, Many-to-Many relationships cannot be built directly. They must be "broken down" by creating an <strong>intermediate table</strong> (also called a <strong>junction table</strong>) to turn one N:N relationship into two 1:N relationships. For instance, we create a <code>Student_Course</code> table to record enrollments.</p>
+                                <img src="ls2-sql4.png" alt="Many-to-Many Relationship Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>From ERD to a Physical Relational Database</h3>
+                                <p>This is the final step where the architect hands the blueprint over to the construction crew. The mapping rules are straightforward:</p>
+                                <ul>
+                                    <li>Each <strong>Entity</strong> → becomes a <strong>Table</strong>.</li>
+                                    <li>Each <strong>Attribute</strong> → becomes a <strong>Column</strong> in that table.</li>
+                                    <li>The <strong>Primary Key</strong> of the entity → becomes the <strong>Primary Key</strong> of the table.</li>
+                                    <li>Each <strong>Relationship</strong> → is implemented using a <strong>Foreign Key</strong> or an <strong>Intermediate (Junction) Table</strong>.</li>
+                                </ul>
+
+                                <h3>Why Should We Invest Time in Designing an ERD?</h3>
+                                <ul>
+                                    <li><strong>Effective Communication:</strong> ERD serves as a shared language that helps developers, business analysts, and clients clearly understand the data structure and avoid misunderstandings.</li>
+                                    <li><strong>Solid Design:</strong> Helps catch logical flaws and data redundancy early on during the design phase—before writing a single line of code.</li>
+                                    <li><strong>System Documentation:</strong> An up-to-date ERD acts as invaluable documentation for maintaining and scaling the system later on.</li>
+                                </ul>
+
+                                <h3>Summary</h3>
+                                <p>Designing a database is much like drawing blueprints for a house. You could start building without a blueprint, but the house might look lopsided, waste materials, and be very costly to fix later. The Entity-Relationship Model is the exact tool that empowers you to build "data houses" that are sturdy, well-organized, and easy to expand in the future.</p>
+                                <p>Start practicing by sketching ERDs for simple systems around you: a personal library, a spending tracker app... That is the best way to turn theory into real-world skill.</p>
+                            `,
+                            reflectionQuestions: [
+                                {
+                                    question: "What are the three core components of an Entity-Relationship Diagram (ERD)?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">The three core components of an ERD are:</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li><strong>Entity:</strong> The object or concept we want to store data about (e.g., <code>Student</code>, <code>Product</code>).</li>
+                                            <li><strong>Attribute:</strong> The characteristics or properties describing an entity (e.g., <code>FullName</code>, <code>BirthDate</code>).</li>
+                                            <li><strong>Relationship:</strong> The connection or interaction between entities (e.g., <code>Student</code> "enrolls in" <code>Course</code>).</li>
+                                        </ol>
+                                    `
+                                },
+                                {
+                                    question: "What type of relationship exists between Student and Course in a school management system? Explain why.",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">It is a <strong>Many-to-Many (N:N)</strong> relationship because:</p>
+                                        <ul style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li>One <code>Student</code> can enroll in <strong>many</strong> <code>Courses</code> (e.g., Math, Physics, Chemistry).</li>
+                                            <li>Conversely, one <code>Course</code> (e.g., Math) can also be enrolled in by <strong>many</strong> <code>Students</code>.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    question: "Name two major benefits of designing an ERD before creating database tables.",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">Designing an ERD brings at least two major benefits:</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li><strong>Effective Communication:</strong> Helps everyone on the project (developers, managers, clients) share a common "language" to clearly understand the data structure and avoid misunderstandings.</li>
+                                            <li><strong>Solid Design:</strong> Helps identify logical flaws and data redundancy right on paper before spending time writing code (just like spotting a bathroom door opening directly into the living room on a blueprint!).</li>
+                                        </ol>
+                                    `
+                                }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                question: "What is the primary purpose of an Entity-Relationship Diagram (ERD)?",
+                                options: [
+                                    "A. To store data directly in a computer.",
+                                    "B. To write complex SQL queries.",
+                                    "C. To visually design the structure of a database, similar to a \"blueprint\".",
+                                    "D. To install a specific DBMS such as MySQL or PostgreSQL."
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "In an ERD, which component is used to uniquely identify each record within an entity (e.g., StudentID)?",
+                                options: [
+                                    "A. Attribute",
+                                    "B. Entity",
+                                    "C. Primary Key",
+                                    "D. Relationship"
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "What type of relationship is \"A Class has many Students, while each Student belongs to only one Class\"?",
+                                options: [
+                                    "A. One-to-One (1:1)",
+                                    "B. One-to-Many (1:N)",
+                                    "C. Many-to-Many (N:N)",
+                                    "D. Many-to-Few"
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "When designing a database, how is a Many-to-Many (N:N) relationship (e.g., Students and Subjects) handled?",
+                                options: [
+                                    "A. Merge the two entities into a single entity.",
+                                    "B. Add multiple columns into the Students table.",
+                                    "C. Create an intermediate \"junction table\" to break it into two 1:N relationships.",
+                                    "D. Skip this relationship because it cannot be implemented in practice."
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "When converting an ERD into an actual relational database, what does an \"Entity\" correspond to?",
+                                options: [
+                                    "A. A Column",
+                                    "B. A Row",
+                                    "C. A Table",
+                                    "D. A Foreign Key"
+                                ],
+                                answer: 2
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l3",
+                        title: "Lesson 03 - PostgreSQL Database Management System",
+                        reading: {
+                            title: "PostgreSQL Database Management System",
+                            content: `
+                                <p>In the previous lesson, we acted as "architects" drawing the Entity-Relationship Diagram (ERD)—the blueprint for our "data house."</p>
+                                <p>Today, we become the <strong>"construction engineers"</strong> and actually build that house. In programming, there are many different "construction crews" (DBMSs) such as MySQL, SQL Server, and MongoDB. Today, however, we will meet a rising "superstar"—especially prized in systems that demand strength and rock-solid stability: <strong>PostgreSQL</strong>.</p>
+                                <p>Developers fondly call it <strong>"Postgres"</strong> (pronounced <em>Post-gres</em>).</p>
+
+                                <img src="ls3-sql1.png" alt="PostgreSQL Database Logo" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>What is PostgreSQL? The "Elephant" of the Data World</h3>
+                                <p>If MySQL is known for its dolphin mascot (fast, agile, widespread), then PostgreSQL's mascot is a <strong>blue elephant</strong> (powerful, intelligent, steadfast).</p>
+
+                                <p>PostgreSQL is an <strong>Object-Relational Database Management System (ORDBMS)</strong>. Like the DBMSs you learned about in ERD, it stores data in <strong>tables</strong>, <strong>rows</strong>, and <strong>columns</strong>, and uses <strong>SQL (Structured Query Language)</strong> to communicate and issue commands (such as <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>...).</p>
+                                <p>Yet PostgreSQL is far more than an ordinary RDBMS. It is an <strong>open-source</strong> system proudly hailed as <em>"the world's most advanced open-source relational database."</em></p>
+                                <p>Put simply: it is <strong>free</strong> and <strong>ultra-powerful</strong>.</p>
+
+                                <h3>Why Are Programmers "Hooked" on Postgres?</h3>
+                                <p>When building any application—from a small web page to a complex enterprise system—you need a "warehouse" on the backend to store user info, posts, products, orders... Postgres is often the top choice for that role. Why?</p>
+
+                                <h4>1. Reliable Like a Bank (Strict ACID Compliance)</h4>
+                                <p>This is its most crucial strength. Postgres prioritizes data safety above all else. It strictly enforces <strong>ACID</strong> rules (Atomicity, Consistency, Isolation, Durability - high integrity, strictness, durability).</p>
+                                <p>To make it easy to visualize, imagine a bank transfer transaction:</p>
+                                <ul>
+                                    <li>You transfer 1,000,000 VND to Friend B.</li>
+                                    <li>The system must: (1) Deduct funds from your account, and (2) Add funds to Friend B's account.</li>
+                                </ul>
+                                <p>Postgres (via ACID) guarantees that:</p>
+                                <ul>
+                                    <li>Either <strong>both</strong> actions (1) and (2) succeed together.</li>
+                                    <li>Or if any error occurs (e.g., power outage), <strong>neither action</strong> takes place (the transaction rolls back and refunds you).</li>
+                                    <li>Money will never "vanish into thin air" (deducted from you without reaching Friend B).</li>
+                                </ul>
+                                <p>Whenever your application deals with money, payments, or any critical data, this reliability is pure gold!</p>
+
+                                <h4>2. "Hybrid" Warrior: Both SQL (Structured) and NoSQL (Unstructured)</h4>
+                                <p>This is the killer feature that makes Postgres shine in modern development.</p>
+                                <ul>
+                                    <li>We learned about the relational model: data must have a rigid structure (e.g., a <code>Users</code> table, a <code>Products</code> table). That is SQL's core strength.</li>
+                                    <li>However, modern applications frequently "consume" <strong>JSON</strong>—a flexible data format that needs no fixed structure (for example: user settings, or product attributes that differ from item to item).</li>
+                                </ul>
+                                <p>Postgres was ahead of the curve with a "divine" data type called <strong>JSONB (Binary JSON)</strong>:</p>
+                                <ul>
+                                    <li><strong>For example:</strong> In the <code>Users</code> table, you can have fixed columns like <code>id</code>, <code>email</code>, <code>password</code>.</li>
+                                    <li>Alongside them, you can add a column named <code>settings</code> with the <code>JSONB</code> data type.</li>
+                                    <li>And you can store any JSON structure you want inside that <code>settings</code> column:
+                                        <ul>
+                                            <li>User A: <code>{"theme": "dark", "language": "vi"}</code></li>
+                                            <li>User B: <code>{"theme": "light", "notifications": ["push": true, "email": false]}</code></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <p>Not only does Postgres store JSON, it also lets you <strong>query directly inside JSON</strong> extraordinarily fast. This gives you the perfect blend of SQL's "discipline" and NoSQL's "flexibility."</p>
+
+                                <h4>3. Expandable Capabilities ("Add-ons")</h4>
+                                <p>Postgres acts like a modular toolbox that lets you install hundreds of "plugins" (<strong>Extensions</strong>).</p>
+                                <p>The most famous example is <strong>PostGIS</strong>. Just by installing this extension, Postgres transforms into a super-strong database for handling <strong>geographic data, maps (GIS)</strong>. You can run complex spatial queries like: <em>"Find all coffee shops within a 5km radius of this location."</em></p>
+                                <p>This makes it ideal for ride-hailing apps, food delivery platforms, check-in apps, or any product that uses location data!</p>
+
+                                <h3>Quick Comparison: Postgres vs. "Other Neighbors"</h3>
+                                <div style="overflow-x: auto; margin: 18px 0;">
+                                    <table style="width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: left;">
+                                        <thead>
+                                            <tr style="background-color: #f8fafc; border-bottom: 2px solid #cbd5e1;">
+                                                <th style="padding: 12px 14px; font-weight: 700; color: #0f172a;">Feature</th>
+                                                <th style="padding: 12px 14px; font-weight: 700; color: #0f172a;">PostgreSQL (The Elephant)</th>
+                                                <th style="padding: 12px 14px; font-weight: 700; color: #0f172a;">MySQL (The Dolphin)</th>
+                                                <th style="padding: 12px 14px; font-weight: 700; color: #0f172a;">MongoDB (The Leaf)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                                <td style="padding: 12px 14px; font-weight: 600;">Type</td>
+                                                <td style="padding: 12px 14px;">Relational (ORDBMS) - (also plays well with JSON)</td>
+                                                <td style="padding: 12px 14px;">Relational (RDBMS)</td>
+                                                <td style="padding: 12px 14px;">NoSQL - Document-oriented (stores JSON)</td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                                <td style="padding: 12px 14px; font-weight: 600;">Structure</td>
+                                                <td style="padding: 12px 14px;"><strong>Extremely strict</strong> (follows ERD blueprints), yet flexible via JSONB.</td>
+                                                <td style="padding: 12px 14px;"><strong>Strict</strong> (follows ERD blueprints).</td>
+                                                <td style="padding: 12px 14px;"><strong>Super flexible</strong> (no blueprint needed; anything goes).</td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                                <td style="padding: 12px 14px; font-weight: 600;">Reliability</td>
+                                                <td style="padding: 12px 14px;"><strong>Very high</strong> (ACID). Best for financial systems and complex data.</td>
+                                                <td style="padding: 12px 14px;"><strong>High</strong> (ACID). Depends on storage engine (InnoDB).</td>
+                                                <td style="padding: 12px 14px;"><strong>Flexible</strong>. Prioritizes speed, though transaction guarantees are weaker.</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 12px 14px; font-weight: 600;">When to use?</td>
+                                                <td style="padding: 12px 14px;">When you need a <strong>stable, complex, critical</strong> system and want to <strong>combine SQL + NoSQL</strong>.</td>
+                                                <td style="padding: 12px 14px;">When you need a <strong>fast, simple</strong> system for standard websites or blogs (e.g., WordPress).</td>
+                                                <td style="padding: 12px 14px;">When you need <strong>rapid development</strong>, unstructured data from day one, or Big Data workloads.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <h3>Where Does Postgres Live in the System?</h3>
+                                <p>One crucial point you must remember:</p>
+                                <p>A user's Client application (whether a web browser, mobile app, or desktop app) <strong>NEVER</strong> connects directly to PostgreSQL.</p>
+                                <p>Doing so would be extremely dangerous—like handing over the keys to your safe to a complete stranger.</p>
+                                <p>The standard data flow of a modern system (3-tier architecture) is:</p>
+                                <p style="background: #f1f5f9; padding: 12px 16px; border-radius: 8px; font-weight: 600; color: #0f172a;">Application (Client) ←→ API Server (Backend) ←→ PostgreSQL (Database)</p>
+                                <ol>
+                                    <li><strong>Application (Client)</strong> used by the user (e.g., web browser, mobile app) calls an API (e.g., <code>https://api.myapp.com/login</code>).</li>
+                                    <li><strong>API Server</strong> (typically written in Node.js, Python, Go, Java...) receives this request.</li>
+                                    <li>This server is the <strong>only</strong> entity allowed to "talk" to PostgreSQL (e.g., <code>SELECT * FROM users WHERE email = ...</code>).</li>
+                                    <li><strong>PostgreSQL</strong> returns the data to the Server.</li>
+                                    <li><strong>Server</strong> processes the data and sends a response back to the user's Application (Client).</li>
+                                </ol>
+
+                                <img src="ls3-sql2.png" alt="Client - REST API - Database Architecture" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>Conclusion</h3>
+                                <p>If ERD is the "architectural blueprint," then <strong>PostgreSQL</strong> is both a top-notch "construction crew" and a "supplier of premium materials." It provides you with a rock-solid foundation (ACID), while simultaneously giving you flexibility (JSONB) and "add-on" extensibility (Extensions) to build any kind of "house"—from a cozy cottage to a massive skyscraper complex.</p>
+                                <p>Choosing Postgres right from the start is a <strong>"smart"</strong> decision for the future, because it can "handle" almost every business requirement from simple to complex that your application may ever need.</p>
+                            `,
+                            reflectionQuestions: [
+                                {
+                                    question: "The reading compares PostgreSQL (The Elephant), MySQL (The Dolphin), and MongoDB (The Leaf). Based on the reading, name 2 scenarios where choosing Postgres (The Elephant) is a \"safe\" and wise decision?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">We should choose Postgres when:</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li>The system requires <strong>very high reliability</strong> and <strong>data safety</strong> (ACID compliance), such as financial, banking, or payment applications where "half-baked" transactions are strictly unacceptable.</li>
+                                            <li>We need to "combine" both worlds: requiring both the <strong>strict structure</strong> of SQL and the <strong>flexibility</strong> of NoSQL (by using the <code>JSONB</code> data type to store and query JSON data).</li>
+                                        </ol>
+                                    `
+                                },
+                                {
+                                    question: "In a standard system architecture (Client ↔ API Server ↔ Database), why is allowing a Client (end-user application) to connect directly to PostgreSQL an extremely dangerous idea?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">For serious security reasons. If the Client connects directly, we would have to hand over the "keys to the safe" (the database username and password) to the user. Anyone could use those credentials to snoop on, modify, or even wipe out all critical data in the system. The API Server acts as a "gatekeeper" to verify who the Client is and what actions they are permitted to perform.</p>
+                                    `
+                                },
+                                {
+                                    question: "What \"divine\" advantage does Postgres's JSONB data type offer compared to simply storing JSON data as a plain text string?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">The "divine" advantage is that <code>JSONB</code> allows us to query deep inside the contents of that JSON object very efficiently (for example: finding all users who have their theme set to <code>"dark"</code>). If stored simply as plain text, the database treats it as an ordinary character string, making it impossible to "look" inside or query its internal contents.</p>
+                                    `
+                                }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                question: "What does PostgreSQL's \"Elephant\" mascot imply about this database management system?",
+                                options: [
+                                    "A. It runs very slowly.",
+                                    "B. It is powerful, sturdy, and reliable.",
+                                    "C. It is only meant for \"gigantic\" projects.",
+                                    "D. It is the oldest DBMS in existence."
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "What does the strict \"ACID\" principle that PostgreSQL enforces (such as in banking transactions) guarantee?",
+                                options: [
+                                    "A. Data is always stored in JSON format.",
+                                    "B. Query speeds are always the fastest on the market.",
+                                    "C. Every transaction either succeeds 100% (all steps) or fails 100% (rolls back to initial state), never \"half-done\".",
+                                    "D. Only financial experts are allowed to use it."
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "What is the \"ace in the hole\" that allows Postgres to combine both SQL (structured) and NoSQL (flexible)?",
+                                options: [
+                                    "A. The ability to install the PostGIS extension.",
+                                    "B. The ability to strictly comply with ACID rules.",
+                                    "C. The ability to use the JSONB data type to store and query JSON flexibly.",
+                                    "D. The ability to connect directly from client applications."
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "If you want to build a map application (e.g., finding all coffee shops within a 5km radius), which \"add-on\" (extension) should you install for Postgres?",
+                                options: [
+                                    "A. PostGIS",
+                                    "B. JSONB",
+                                    "C. ACID",
+                                    "D. MySQL"
+                                ],
+                                answer: 0
+                            },
+                            {
+                                question: "In a standard system architecture (3-tier), what is the correct data flow?",
+                                options: [
+                                    "A. Client ↔ PostgreSQL ↔ API Server",
+                                    "B. Client ↔ API Server ↔ PostgreSQL",
+                                    "C. PostgreSQL ↔ Client ↔ API Server",
+                                    "D. Client connects directly to PostgreSQL for faster speed."
+                                ],
+                                answer: 1
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l4",
+                        title: "Lesson 04 - SQL & T-SQL Language Overview",
+                        reading: {
+                            title: "SQL & T-SQL Language Overview",
+                            content: `<p><strong>SQL</strong> consists of DDL, DML, DQL, and DCL subsets for managing relational data.</p>`
+                        },
+                        quiz: [
+                            {
+                                question: "Which SQL subset do CREATE, ALTER, and DROP belong to?",
+                                options: ["A. DML", "B. DCL", "C. DDL", "D. TCL"],
+                                answer: 2
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l5",
+                        title: "Lesson 05 - ER Relational Model",
+                        reading: {
+                            title: "Mapping ER Model to Relational Tables",
+                            content: `<p>Translating an ER conceptual model into a <strong>Relational Model</strong> turns entities into tables and attributes into columns.</p>`
+                        },
+                        quiz: [
+                            {
+                                question: "Which constraint ensures that a column value matches a Primary Key in another table?",
+                                options: ["A. NOT NULL", "B. CHECK", "C. FOREIGN KEY", "D. DEFAULT"],
+                                answer: 2
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l6",
+                        title: "Lesson 06 - Entity-Relationship Diagram (ERD)",
+                        reading: {
+                            title: "Entity-Relationship Diagram (ERD)",
+                            content: `<p>An <strong>ERD</strong> visually illustrates entities and relationships using Crow's Foot notation.</p>`
+                        },
+                        quiz: [
+                            {
+                                question: "In Crow's Foot ERD notation, what does the three-pronged fork symbol represent?",
+                                options: ["A. Zero", "B. One", "C. Many", "D. Primary Key"],
+                                answer: 2
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l7",
+                        title: "Lesson 07 - Relationships Between Entities",
+                        reading: {
+                            title: "Types of Relationships Between Entities",
+                            content: `<p>Entities connect via One-to-One (1:1), One-to-Many (1:N), and Many-to-Many (M:N) relationships.</p>`
+                        },
+                        quiz: [
+                            {
+                                question: "How is a Many-to-Many (M:N) relationship implemented in a relational database?",
+                                options: ["A. Putting both PKs in one column", "B. Using a junction (bridge) table", "C. Cannot be implemented", "D. Deleting Foreign Keys"],
+                                answer: 1
+                            }
+                        ]
+                    },
+                    {
+                        id: "s1-l8",
+                        title: "Lesson 08 - Designing an ERD Model",
+                        reading: {
+                            title: "Step-by-Step ERD Design Best Practices",
+                            content: `<p>Identify entities, define primary keys, map relationships, and normalize to 3NF.</p>`
+                        },
+                        quiz: [
+                            {
+                                question: "In a One-to-Many (1:N) relationship, where should the Foreign Key be placed?",
+                                options: ["A. On the 'One' side table", "B. On the 'Many' side table", "C. In a separate database", "D. Nowhere"],
+                                answer: 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            { id: "session-02", title: "Session 02 - Overview of PostgreSQL RDBMS - THEORY", lessons: [] },
+            { id: "session-03", title: "Session 03 - Knowledge Review: Sessions 01 & 02 - THEORY", lessons: [] },
+            { id: "session-04", title: "Session 04 - DML Commands & Basic Queries - THEORY", lessons: [] },
+            { id: "session-05", title: "Session 05 - Advanced Queries - THEORY", lessons: [] },
+            { id: "session-06", title: "Session 06 - Knowledge Review: Sessions 04 & 05 - THEORY", lessons: [] },
+            { id: "session-07", title: "Session 07 - Indexes and Views - THEORY", lessons: [] },
+            { id: "session-08", title: "Session 08 - Stored Procedures - THEORY", lessons: [] },
+            { id: "session-09", title: "Session 09 - Knowledge Review: Sessions 07 & 08 - THEORY", lessons: [] },
+            { id: "session-10", title: "Session 10 - Introduction to Triggers - THEORY", lessons: [] },
+            { id: "session-11", title: "Session 11 - Introduction to Transactions - THEORY", lessons: [] },
+            { id: "session-12", title: "Session 12 - Knowledge Review: Sessions 10 & 11 - THEORY", lessons: [] }
+        ];
+
+        // Trạng thái tiến độ học tập
+        let completedItems = JSON.parse(localStorage.getItem('pg_completed')) || [];
+        const totalItemsCount = courseData.reduce((sum, s) => sum + s.lessons.length * 2, 0);
+
+        // Biến quản lý trạng thái Quiz từng câu một
+        let activeQuizState = {
+            sessionId: null,
+            lessonId: null,
+            currentIndex: 0,
+            userAnswers: {},
+            secondsLeft: 300,
+            timerInterval: null,
+            attempts: 1
+        };
+
+        function updateProgressUI() {
+            document.getElementById('progressText').textContent = `${completedItems.length}/${totalItemsCount} Completed`;
+        }
+
+        function markCompleted(itemKey) {
+            if (!completedItems.includes(itemKey)) {
+                completedItems.push(itemKey);
+                localStorage.setItem('pg_completed', JSON.stringify(completedItems));
+                updateProgressUI();
+                renderSidebar();
+            }
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById('sessionsList');
+            const openIds = Array.from(document.querySelectorAll('.open')).map(el => el.id);
+
+            container.innerHTML = courseData.map((session, sIdx) => `
+                <div class="session-box ${openIds.includes(session.id) || sIdx === 0 ? 'open' : ''}" id="${session.id}">
+                    <div class="session-header" onclick="toggleAccordion('${session.id}')">
+                        <div>
+                            <div class="session-title">${session.title}</div>
+                            <span class="session-badge">${session.lessons.length} Lessons</span>
+                        </div>
+                        <span class="chevron">▾</span>
+                    </div>
+                    <div class="session-body">
+                        ${session.lessons.length === 0 
+                            ? `<div style="padding: 10px 12px; font-size: 13px; color: #94a3b8;">Lessons coming soon...</div>`
+                            : session.lessons.map((lesson) => {
+                                const readKey = `${lesson.id}-read`;
+                                const quizKey = `${lesson.id}-quiz`;
+                                const isReadDone = completedItems.includes(readKey);
+                                const isQuizDone = completedItems.includes(quizKey);
+
+                                return `
+                                <div class="lesson-box ${openIds.includes(lesson.id) ? 'open' : ''}" id="${lesson.id}">
+                                    <div class="lesson-header" onclick="toggleAccordion('${lesson.id}')">
+                                        <span class="lesson-name">${lesson.title}</span>
+                                        <span class="chevron">▾</span>
+                                    </div>
+                                    <div class="lesson-subitems">
+                                        <div class="subitem" id="nav-${readKey}" onclick="openReading('${session.id}', '${lesson.id}')">
+                                            <span>📖 Reading</span>
+                                            <span class="status-dot ${isReadDone ? 'done' : ''}">✓</span>
+                                        </div>
+                                        <div class="subitem" id="nav-${quizKey}" onclick="openQuiz('${session.id}', '${lesson.id}')">
+                                            <span>📝 Quiz (${lesson.quiz.length} Qs)</span>
+                                            <span class="status-dot ${isQuizDone ? 'done' : ''}">✓</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `}).join('')
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccordion(elementId) {
+            document.getElementById(elementId).classList.toggle('open');
+        }
+
+        function setActiveSubitem(navId) {
+            document.querySelectorAll('.subitem').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(navId);
+            if (target) target.classList.add('active');
+        }
+
+        // MỞ BÀI ĐỌC (READING)
+        function openReading(sessionId, lessonId) {
+            clearInterval(activeQuizState.timerInterval);
+            const session = courseData.find(s => s.id === sessionId);
+            const lesson = session.lessons.find(l => l.id === lessonId);
+            const readKey = `${lesson.id}-read`;
+
+            setActiveSubitem(`nav-${readKey}`);
+            markCompleted(readKey);
+
+            const reflectionHTML = lesson.reading.reflectionQuestions ? `
+                <div class="reflection-section">
+                    <h3 class="reflection-heading">Reading Questions</h3>
+                    ${lesson.reading.reflectionQuestions.map((rq, idx) => `
+                        <div class="reflection-box" id="ref-box-${idx}">
+                            <div class="reflection-header" onclick="toggleAccordion('ref-box-${idx}')">
+                                <div class="ref-title-group">
+                                    <strong>Question ${idx + 1}</strong>
+                                    <span class="ref-status" id="ref-status-${idx}">Not answered</span>
+                                </div>
+                                <span class="chevron">▾</span>
+                            </div>
+                            <div class="reflection-body">
+                                <p class="ref-prompt-label">Question:</p>
+                                <p class="ref-question-text">${rq.question}</p>
+                                <p class="ref-prompt-label">Your Answer:</p>
+                                <textarea class="ref-textarea" id="ref-input-${idx}" rows="3" placeholder="Type your answer here..."></textarea>
+                                <div class="ref-actions">
+                                    <button type="button" class="btn-save-ref" onclick="saveReflection(${idx})">Save Answer</button>
+                                    <button type="button" class="btn-toggle-sample" onclick="toggleSampleAnswer(${idx})">View Suggested Answer</button>
+                                </div>
+                                <div class="sample-answer-box hidden" id="sample-ans-${idx}">
+                                    <strong>💡 Suggested Answer:</strong>
+                                    <div>${rq.sampleAnswer}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            const viewer = document.getElementById('contentViewer');
+            viewer.innerHTML = `
+                <div class="reading-card">
+                    <div class="viewer-breadcrumb">${session.title} / Reading</div>
+                    <h1 class="viewer-title">${lesson.reading.title}</h1>
+                    <div class="viewer-body">
+                        ${lesson.reading.content}
+                    </div>
+                    ${reflectionHTML}
+                    <div class="viewer-footer">
+                        <button class="btn-primary" onclick="openQuiz('${sessionId}', '${lessonId}')">
+                            Take Multiple-Choice Quiz →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveReflection(idx) {
+            const val = document.getElementById(`ref-input-${idx}`).value.trim();
+            if (!val) {
+                alert("Please write your answer before saving!");
+                return;
+            }
+            const statusBadge = document.getElementById(`ref-status-${idx}`);
+            statusBadge.textContent = "Answered ✓";
+            statusBadge.classList.add('answered');
+        }
+
+        function toggleSampleAnswer(idx) {
+            document.getElementById(`sample-ans-${idx}`).classList.toggle('hidden');
+        }
+
+        // MỞ TRẮC NGHIỆM DẠNG TỪNG CÂU MỘT
+        function openQuiz(sessionId, lessonId) {
+            clearInterval(activeQuizState.timerInterval);
+            const quizKey = `${lessonId}-quiz`;
+            setActiveSubitem(`nav-${quizKey}`);
+
+            activeQuizState = {
+                sessionId: sessionId,
+                lessonId: lessonId,
+                currentIndex: 0,
+                userAnswers: {},
+                secondsLeft: 300, // 05:00
+                timerInterval: null,
+                attempts: 1
+            };
+
+            startQuizTimer();
+            renderSingleQuestion();
+        }
+
+        function startQuizTimer() {
+            activeQuizState.timerInterval = setInterval(() => {
+                activeQuizState.secondsLeft--;
+                const timerEl = document.getElementById('quizTimerDisplay');
+                if (timerEl) {
+                    const mins = String(Math.floor(activeQuizState.secondsLeft / 60)).padStart(2, '0');
+                    const secs = String(activeQuizState.secondsLeft % 60).padStart(2, '0');
+                    timerEl.textContent = `${mins}:${secs}`;
+                }
+                if (activeQuizState.secondsLeft <= 0) {
+                    clearInterval(activeQuizState.timerInterval);
+                    confirmSubmitQuiz();
+                }
+            }, 1000);
+        }
+
+        function renderSingleQuestion() {
+            const session = courseData.find(s => s.id === activeQuizState.sessionId);
+            const lesson = session.lessons.find(l => l.id === activeQuizState.lessonId);
+            const totalQ = lesson.quiz.length;
+            const idx = activeQuizState.currentIndex;
+            const currentQ = lesson.quiz[idx];
+            const selectedOpt = activeQuizState.userAnswers[idx];
+
+            const mins = String(Math.floor(activeQuizState.secondsLeft / 60)).padStart(2, '0');
+            const secs = String(activeQuizState.secondsLeft % 60).padStart(2, '0');
+            const progressPercent = ((idx + 1) / totalQ) * 100;
+            const isLastQuestion = idx === totalQ - 1;
+
+            const viewer = document.getElementById('contentViewer');
+            viewer.innerHTML = `
+                <div class="quiz-stepper-wrapper">
+                    <div class="quiz-attempt-bar">
+                        <span>Attempts used: <strong>${activeQuizState.attempts}/3</strong></span>
+                        <span>${lesson.title}</span>
+                    </div>
+
+                    <div class="quiz-main-box">
+                        <div class="quiz-top-header">
+                            <div class="quiz-counter">Question <span>${idx + 1}</span>/${totalQ}</div>
+                            <div class="quiz-timer">🕒 <span id="quizTimerDisplay">${mins}:${secs}</span></div>
+                        </div>
+                        <div class="quiz-progress-track">
+                            <div class="quiz-progress-fill" style="width: ${progressPercent}%"></div>
+                        </div>
+
+                        <div class="quiz-question-area">
+                            <span class="q-badge-red">Question ${idx + 1}</span>
+                            <h2 class="q-prompt-title">${currentQ.question}</h2>
+
+                            <div class="q-options-stack">
+                                ${currentQ.options.map((opt, optIdx) => `
+                                    <div class="q-option-card ${selectedOpt === optIdx ? 'selected' : ''}" onclick="selectQuizOption(${optIdx})">
+                                        <span class="q-radio-circle"></span>
+                                        <span>${opt}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="quiz-nav-footer">
+                            <button type="button" class="btn-quiz-prev" ${idx === 0 ? 'disabled' : ''} onclick="prevQuizQuestion()">
+                                ← Previous
+                            </button>
+
+                            <div class="quiz-right-btns">
+                                ${isLastQuestion 
+                                    ? `<button type="button" class="btn-quiz-submit-green" onclick="openSubmitModal()">Submit Quiz</button>`
+                                    : `<button type="button" class="btn-quiz-next" onclick="nextQuizQuestion()">Next →</button>`
+                                }
+                                <button type="button" class="btn-quiz-early" onclick="openSubmitModal()">Submit Early</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectQuizOption(optIdx) {
+            activeQuizState.userAnswers[activeQuizState.currentIndex] = optIdx;
+            renderSingleQuestion();
+        }
+
+        function prevQuizQuestion() {
+            if (activeQuizState.currentIndex > 0) {
+                activeQuizState.currentIndex--;
+                renderSingleQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            const session = courseData.find(s => s.id === activeQuizState.sessionId);
+            const lesson = session.lessons.find(l => l.id === activeQuizState.lessonId);
+            if (activeQuizState.currentIndex < lesson.quiz.length - 1) {
+                activeQuizState.currentIndex++;
+                renderSingleQuestion();
+            }
+        }
+
+        // XỬ LÝ POPUP XÁC NHẬN NỘP BÀI
+        function openSubmitModal() {
+            const session = courseData.find(s => s.id === activeQuizState.sessionId);
+            const lesson = session.lessons.find(l => l.id === activeQuizState.lessonId);
+            const answeredCount = Object.keys(activeQuizState.userAnswers).length;
+            const totalQ = lesson.quiz.length;
+            const unanswered = totalQ - answeredCount;
+
+            document.getElementById('modalSummaryText').innerHTML = `
+                You have answered ${answeredCount}/${totalQ} questions.
+                ${unanswered > 0 ? `<br><span style="color: #dc2626; font-weight: 600;">You still have ${unanswered} unanswered question(s).</span>` : ''}
+            `;
+            document.getElementById('submitModal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.add('hidden');
+        }
+
+        function confirmSubmitQuiz() {
+            closeSubmitModal();
+            clearInterval(activeQuizState.timerInterval);
+
+            const session = courseData.find(s => s.id === activeQuizState.sessionId);
+            const lesson = session.lessons.find(l => l.id === activeQuizState.lessonId);
+            const totalQ = lesson.quiz.length;
+
+            let correctCount = 0;
+            lesson.quiz.forEach((q, idx) => {
+                if (activeQuizState.userAnswers[idx] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const score100 = Math.round((correctCount / totalQ) * 100);
+            markCompleted(`${lesson.id}-quiz`);
+
+            const viewer = document.getElementById('contentViewer');
+            viewer.innerHTML = `
+                <div class="quiz-stepper-wrapper">
+                    <div class="quiz-result-screen">
+                        <div class="result-trophy">🤖🎉</div>
+                        <div class="score-pill-box">
+                            <span class="score-pill-label">Total Score</span>
+                            <span class="score-pill-value">${score100}/100</span>
+                        </div>
+                        <h2>${score100 >= 80 ? 'Congratulations! You Passed!' : 'Keep Practicing!'}</h2>
+                        <p>You got ${correctCount} out of ${totalQ} questions right. Keep up the great momentum in the next lessons!</p>
+                        <button type="button" class="btn-retake-quiz" onclick="retakeQuiz()">
+                            🔄 Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function retakeQuiz() {
+            activeQuizState.attempts++;
+            activeQuizState.currentIndex = 0;
+            activeQuizState.userAnswers = {};
+            activeQuizState.secondsLeft = 300;
+            startQuizTimer();
+            renderSingleQuestion();
+        }
+
+        // Khởi tạo giao diện ban đầu
+        updateProgressUI();
+        renderSidebar();
+    </script>
+</body>
+</html>
