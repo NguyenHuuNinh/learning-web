@@ -439,3 +439,18 @@ body {
 @media (max-width: 600px) {
     .course-grid { grid-template-columns: 1fr; }
 }
+
+/*tô nền đỏ nhạt và chữ đỏ cho nút Learn Now */
+.btn-learn-now {
+    background-color: #fdf2f2 !important; /*nền đỏ nhạt / hồng phấn */
+    color: #b91c1c !important;            /*chữ đỏ đậm đồng bộ với nhãn Beginner */
+    border: 1px solid #fecaca !important; 
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-learn-now:hover {
+    background-color: #b91c1c !important; /*khi rê chuột vào chuyển sang đỏ đậm */
+    color: #ffffff !important;
+    border-color: #b91c1c !important;
+}
