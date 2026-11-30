@@ -599,13 +599,176 @@
                         title: "Lesson 04 - SQL & T-SQL Language Overview",
                         reading: {
                             title: "SQL & T-SQL Language Overview",
-                            content: `<p><strong>SQL</strong> consists of DDL, DML, DQL, and DCL subsets for managing relational data.</p>`
+                            content: `
+                                <p>This is a key point that many beginners easily get confused about. Keep this picture clearly in mind:</p>
+                                <ul>
+                                    <li><strong>SQL (Structured Query Language):</strong> The standard international "common language" for talking to relational databases. Think of it like "English" with standard SQL commands such as <code>SELECT</code>, <code>INSERT</code>...</li>
+                                    <li><strong>T-SQL (Transact-SQL):</strong> The "dialect" (extended version) of Microsoft's SQL Server. It is like SQL, though with many proprietary extensions and syntax that only Microsoft uses.</li>
+                                    <li><strong>PL/pgSQL (Procedural Language/PostgreSQL SQL):</strong> The "star" of PostgreSQL (and its close cousin). It is also like SQL, though instead of "British English," it is the powerful and uniquely capable "Australian English" of its kind.</li>
+                                </ul>
+                                <p><strong>Conclusion:</strong> We do <strong>not</strong> use T-SQL in PostgreSQL. Instead, we use standard SQL and PostgreSQL's procedural language (used to write complex logic), which is <strong>PL/pgSQL</strong>.</p>
+                                <p>Therefore, in today's lesson, we will learn 2 things:</p>
+                                <ol>
+                                    <li><strong>"Common" SQL:</strong> The fundamental commands that any database understands (and PostgreSQL uses every day).</li>
+                                    <li><strong>A Quick Intro to PL/pgSQL:</strong> The "special" language of Postgres (which beginners often confuse with T-SQL).</li>
+                                </ol>
+
+                                <h3>Part 1: "Common" SQL — The Core Commands (CRUD)</h3>
+                                <p>To work with data, we only need 4 core actions, commonly called <strong>CRUD</strong>:</p>
+                                <ul>
+                                    <li><strong>Create (Tạo):</strong> Add a new record.</li>
+                                    <li><strong>Read (Đọc):</strong> Fetch/view data.</li>
+                                    <li><strong>Update (Cập nhật):</strong> Modify existing data.</li>
+                                    <li><strong>Delete (Xóa):</strong> Remove data.</li>
+                                </ul>
+                                <p>Here are the 4 corresponding "keywords":</p>
+
+                                <h4>1. SELECT (Read) — "Show me..."?</h4>
+                                <p>This is the command you will use the most. It is used to "read" or "query" data.</p>
+                                <p><strong>"Classic" syntax:</strong></p>
+                                <img src="ls4-sql2.png" alt="ls4-sql2" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                                <ul>
+                                    <li><code>SELECT</code>: Which columns do you want to see? (Use <code>*</code> if you want to see all columns).</li>
+                                    <li><code>FROM</code>: Which table does this data live in?</li>
+                                    <li><code>WHERE</code>: Do you have a filter condition? (E.g., only get students from 'Da Lat').</li>
+                                </ul>
+                                <p><strong>Real-world example:</strong> Suppose we have a <code>SinhVien</code> table.</p>
+                                <p>Get all information of all students:</p>
+                                <img src="ls4-sql3.png" alt="PostgreSQL Database Logo" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                                <p>Get only the Name and BirthDate of students whose hometown is 'Da Lat':</p>
+                                <img src="ls4-sql1.png" alt="ls4-sql1" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h4>2. INSERT (Create) — "Write into the book..."</h4>
+                                <p>When a new student enrolls, we use <code>INSERT</code> to add them into the "book" (table).</p>
+                                <p><strong>Syntax:</strong></p>
+                                <img src="ls4-sql4.png" alt="ls4-sql4" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                                <p><strong>Example: Add a new student named "Nguyen Huu Ninh":</strong></p>
+                                <img src="ls4-sql5.png" alt="ls4-sql5" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                                
+
+                                <h4>3. UPDATE (Update) — "Fix/update information..."?</h4>
+                                <p>Mr. "Nguyen Huu Ninh" moves from Da Lat to Ho Chi Minh City. We need to update his information.</p>
+                                <p><strong>Syntax:</strong></p>
+                                 <img src="ls4-sql6.png" alt="ls4-sql6" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                                <p><strong>Crucial:</strong> NEVER forget the <code>WHERE</code> clause in <code>UPDATE</code>! If you forget it, you will overwrite the information of <strong>ALL</strong> students in the table! (Just like saying "fix all students' hometowns to 'HCMC'" instead of just one).</p>
+                                <p><strong>Example: Update hometown for 'SV001':</strong></p>
+                                <img src="ls4-sql7.png" alt="ls4-sql7" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h4>4. DELETE (Delete) — "Cross off..."?</h4>
+                                <p>When a student drops out, we use <code>DELETE</code> to remove them from the list.</p>
+                                <p><strong>Syntax:</strong></p>
+                                <img src="ls4-sql8.png" alt="ls4-sql8" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                                <p><strong>Extremely dangerous:</strong> Just like <code>UPDATE</code>, NEVER forget the <code>WHERE</code> clause in <code>DELETE</code>! If you forget it, you will <strong>wipe out all data</strong> in the table!</p>
+                                <p><strong>Example: Delete the student with ID 'SV001':</strong></p>
+                                <img src="ls4-sql9.png" alt="ls4-sql9" style="max-width: 100%; width: auto; max-height: 320px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>Part 2: Quick Intro to PL/pgSQL — Postgres's "Pro Gear"?</h3>
+                                <p>Basic SQL commands (CRUD) are just individual "sentences". But what if we want to do "smarter" things than that?</p>
+                                <ul>
+                                    <li>"Whenever a new student is added, automatically send a welcome email."</li>
+                                    <li>"Create a 'formula' to calculate a student's GPA so we only need to call that 'formula' whenever needed."</li>
+                                </ul>
+                                <p>That is when we need a programming language with <code>if-else</code> logic, <code>for</code> loops... That language is <strong>PL/pgSQL</strong>. This is the "counterpart" of T-SQL on Microsoft.</p>
+                                <p>In PL/pgSQL, we can create 2 "superpowers":</p>
+
+                                <h4>1. Functions (Hàm) — "Reusable formulas"?</h4>
+                                <p>A <strong>Function</strong> acts like a "formula" or a "recipe". Every time you need it, you just pass in input values, and it returns a "result" (output).</p>
+                                <p><strong>Easy-to-imagine example:</strong> Suppose you have a <code>TinhDiemTrungBinh(MaSinhVien)</code> function.</p>
+                                <p>After that, instead of writing 5–6 lines of complex SQL every time, you just call: <code>SELECT TinhDiemTrungBinh('SV002');</code> and it will return the GPA for that student.</p>
+
+                                <h4>2. Triggers (Bẫy) — "Alarm bells"?</h4>
+                                <p>A <strong>Trigger</strong> (trap/alarm) is a special kind of function. It is a behavior automatically triggered when an event (such as <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) happens on a table.</p>
+                                <p><strong>Real-world example:</strong> You create a Trigger named "trap" on the <code>SinhVien</code> table. You tell it: <em>"Whenever a new student is <code>INSERT</code>ed into this table, AUTOMATICALLY run the <code>GuiEmailChaoMung()</code> function."</em></p>
+                                <p>From then on, you don't need to worry anymore. Whenever a new student is added, the welcome email is sent automatically. This is called "automation" at the database level.</p>
+
+                                <h3>Summary</h3>
+                                <p>Today we have learned these key takeaways:</p>
+                                <ol>
+                                    <li><strong>SQL</strong> is the "common language" (like English) for talking to databases.</li>
+                                    <li><strong>T-SQL</strong> is Microsoft's "dialect". We do <strong>not</strong> use it in Postgres.</li>
+                                    <li><strong>PL/pgSQL</strong> is PostgreSQL's "pro gear" used to write complex logic.</li>
+                                    <li>The 4 most important "keywords" are <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> (<strong>CRUD</strong>).</li>
+                                    <li>Always be careful with <code>WHERE</code> when using <code>UPDATE</code> and <code>DELETE</code> to avoid disasters!</li>
+                                </ol>
+                                <p>Mastering these 4 CRUD commands gives you 80% of the power to work with almost any database out there. Congratulations, everyone!</p>
+                            `,
+               reflectionQuestions: [
+                                {
+                                    question: "According to the reading, why don't we use T-SQL in PostgreSQL?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">Because <strong>T-SQL (Transact-SQL)</strong> is the proprietary "dialect" or procedural language of <strong>Microsoft SQL Server</strong>. The "blue elephant" PostgreSQL uses its own "dialect" called <strong>PL/pgSQL</strong> (along with standard international <strong>SQL</strong> syntax).</p>
+                                    `
+                                },
+                                {
+                                    question: "What \"disaster\" mentioned in the reading will happen if you run the command DELETE FROM SinhVien; (i.e., forgetting the WHERE clause)?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">The disaster is that it will <strong>wipe out ALL</strong> data of <em>every student</em> in the <code>SinhVien</code> table (clearing the entire table), instead of deleting only the single specific student you want.</p>
+                                    `
+                                },
+                                {
+                                    question: "The reading introduces 2 \"superpowers\" of PL/pgSQL. Name and briefly state the purpose of 1 of those 2 things (using the metaphor/comparison in the reading).",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0; font-style: italic;">(Students can choose 1 of the 2 answers below):</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li><strong>Functions:</strong> Compared to a "cooking recipe". It lets you "wrap" complex calculation logic (such as <code>TinhDiemTrungBinh</code>) into a simple command so it can be called and reused many times.</li>
+                                            <li><strong>Triggers:</strong> Compared to a "burglar alarm". It is an action that is <strong>automatically triggered</strong> when an event (such as <code>INSERT</code>, <code>UPDATE</code>) happens on a table (for example: automatically sending an email when a new student is added).</li>
+                                        </ol>
+                                    `
+                                }
+                            ]
                         },
-                        quiz: [
+                            
+
+                       quiz: [
                             {
-                                question: "Which SQL subset do CREATE, ALTER, and DROP belong to?",
-                                options: ["A. DML", "B. DCL", "C. DDL", "D. TCL"],
+                                question: "The reading mentions an important \"cheat code\". What is the name of the procedural language (for writing logic, functions, triggers) belonging to the \"blue elephant\" PostgreSQL?",
+                                options: [
+                                    "A. T-SQL (Transact-SQL)",
+                                    "B. SQL (Standard Query Language)",
+                                    "C. PL/pgSQL (Procedural Language/PostgreSQL SQL)",
+                                    "D. CRUD (Create, Read, Update, Delete)"
+                                ],
                                 answer: 2
+                            },
+                            {
+                                question: "When you want to edit a student's hometown (QueQuan) inside a table, which \"magic spell\" must you use?",
+                                options: [
+                                    "A. SELECT",
+                                    "B. INSERT",
+                                    "C. UPDATE",
+                                    "D. DELETE"
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "When using UPDATE or DELETE, which clause must you NEVER forget if you do not want to accidentally \"wipe out\" or \"cross off\" the data of the entire table?",
+                                options: [
+                                    "A. The FROM clause",
+                                    "B. The WHERE clause",
+                                    "C. The SET clause",
+                                    "D. The VALUES clause"
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "If you want to \"automatically\" run an action (such as sending an email) right when a new student is INSERTed into a table, which \"superpower\" of PL/pgSQL do you need to use?",
+                                options: [
+                                    "A. A Function (Hàm)",
+                                    "B. A Trigger (Bẫy/Cò súng)",
+                                    "C. A SELECT * statement",
+                                    "D. A GROUP BY statement"
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "To \"Read\" or retrieve information (specifically name and birth date) of students, which query should we use?",
+                                options: [
+                                    "A. INSERT INTO SinhVien (HoTen, NgaySinh) ...",
+                                    "B. UPDATE SinhVien SET HoTen = ...",
+                                    "C. DELETE FROM SinhVien WHERE ...",
+                                    "D. SELECT HoTen, NgaySinh FROM SinhVien ..."
+                                ],
+                                answer: 3
                             }
                         ]
                     },
