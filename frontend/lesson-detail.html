@@ -38,7 +38,7 @@
                         <span>📝 Reading & Quizzes</span>
                     </div>
                     <div class="banner-hint">
-                        👈 Select a session & lesson from the right sidebar to start learning
+                         Select a session & lesson from the right sidebar to start learning
                     </div>
                 </div>
             </section>
@@ -776,14 +776,214 @@
                         id: "s1-l5",
                         title: "Lesson 05 - ER Relational Model",
                         reading: {
-                            title: "Mapping ER Model to Relational Tables",
-                            content: `<p>Translating an ER conceptual model into a <strong>Relational Model</strong> turns entities into tables and attributes into columns.</p>`
+                            title: "ER Relational Model",
+                            content: `
+                                <h3>1. What is an Entity-Relationship (ER) Model?</h3>
+                                <p>Simply put, this is a model that helps us "sketch out" ideas about our data on paper before building it on a computer.</p>
+                                <p>It helps us answer three core questions:</p>
+                                <ol>
+                                    <li>What <strong>entities</strong> do we need to store information about? ("The rooms" inside the house)</li>
+                                    <li>What <strong>attributes</strong> does each "entity" have? (The furniture and paint color of each room)</li>
+                                    <li>How do they <strong>relate</strong> to one another? (The doors and hallways connecting the rooms)</li>
+                                </ol>
+                                <p>Let's "unbox" the three core components of a blueprint (ERD) together.</p>
+
+                                <h3>2. Component 1: Entity — "The Rooms"</h3>
+                                <p>An <strong>Entity</strong> is any object, concept, or real-world thing about which we want to store information. It is typically a <strong>noun</strong>.</p>
+                                <ul>
+                                    <li><strong>Examples:</strong> In our school system, what are we interested in?
+                                        <ul>
+                                            <li><code>SinhVien</code></li>
+                                            <li><code>GiaoVien</code></li>
+                                            <li><code>MonHoc</code></li>
+                                            <li><code>LopHoc</code></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>On an ERD diagram:</strong> We draw it as a <strong>rectangle</strong>.</li>
+                                </ul>
+                                <p>These are the main "rooms" in our data house: the <code>SinhVien</code> room, the <code>MonHoc</code> room...</p>
+                                <img src="ls5-sql1.png" alt="ERD Entity Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>3. Component 2: Attribute — "The Furniture" Inside the Room</h3>
+                                <p>Every room (Entity) needs descriptive details. You cannot simply say "This is the SinhVien room" without knowing who that student is.</p>
+                                <p><strong>Attributes</strong> are the characteristics and descriptive properties of an entity.</p>
+                                <ul>
+                                    <li><strong>Examples:</strong> What attributes can the <code>SinhVien</code> entity have?
+                                        <ul>
+                                            <li><code>MaSinhVien</code></li>
+                                            <li><code>HoTen</code></li>
+                                            <li><code>NgaySinh</code></li>
+                                            <li><code>DiaChi</code></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>On an ERD diagram:</strong> We draw it as an <strong>oval (ellipse)</strong> connected to the entity.</li>
+                                </ul>
+                                <img src="ls5-sql2.png" alt="ERD Attribute Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h4>The "Key" to the Room: Primary Key</h4>
+                                <p>Among all these "pieces of furniture," there is one critical item: the <strong>Primary Key</strong>.</p>
+                                <p>This is an attribute (or group of attributes) used to <strong>uniquely identify</strong> each "instance" inside that entity. It acts like a "room number" or a "Citizen ID number," ensuring there is never any confusion.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> <code>HoTen</code> can be duplicated (two people named Nguyen Van A), and <code>NgaySinh</code> can be duplicated. However, <code>MaSinhVien</code> is <strong>NEVER</strong> allowed to be duplicated.</li>
+                                    <li>Therefore, <code>MaSinhVien</code> is the <strong>primary key</strong>.</li>
+                                    <li><strong>On an ERD diagram:</strong> We <strong>underline</strong> the attribute name.</li>
+                                </ul>
+                                <img src="ls5-sql3.png" alt="Primary Key Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>4. Component 3: Relationship — "The Hallways" Between Rooms</h3>
+                                <p>This is the "glue" of the blueprint. Individual rooms are useless if there are no doors or hallways connecting them. A relationship describes the interaction and connection between entities. It is typically a <strong>verb</strong>.</p>
+                                <ul>
+                                    <li><strong>Examples:</strong>
+                                        <ul>
+                                            <li><code>SinhVien</code> <strong>enrolls in</strong> <code>MonHoc</code>.</li>
+                                            <li><code>GiaoVien</code> <strong>teaches</strong> <code>LopHoc</code>.</li>
+                                            <li><code>LopHoc</code> <strong>includes</strong> <code>SinhVien</code>.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>On an ERD diagram:</strong> We draw it as a <strong>diamond</strong> connecting the entities.</li>
+                                </ul>
+                                <img src="ls5-sql4.png" alt="ERD Relationship Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>5. The "Rules" of the Hallway: Cardinality</h3>
+                                <p>This is the "smart" part of the blueprint. It does not just draw "a hallway"; it also defines the "rules" for that hallway.</p>
+                                <p><strong>"Cardinality"</strong> specifies the number of instances of one room that can be linked to instances of the other room.</p>
+                                <p>Let's look at the three most common "rules":</p>
+
+                                <h4>1. One-to-One (1:1) Relationship</h4>
+                                <p>One instance in room A only links to <strong>AT MOST ONE</strong> instance in room B, and vice versa.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> One <code>QuocGia</code> has only one <code>ThuDo</code>; one <code>ThuDo</code> also belongs to only one <code>QuocGia</code>.</li>
+                                    <li><strong>Another example:</strong> One <code>NguoiDung</code> (User) has one <code>HoSoCaNhan</code> (Profile).</li>
+                                    <li><strong>Analogy:</strong> This is a "private bridge" dedicated to two specific entities.</li>
+                                </ul>
+
+                                <h4>2. One-to-Many (1:N) Relationship</h4>
+                                <p>This is the most common relationship type in the universe!</p>
+                                <p>One instance in room A can link to <strong>MANY</strong> instances in room B. However, one instance in room B only links to <strong>ONE</strong> instance in room A.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> One <code>LopHoc</code> has many <code>SinhVien</code>.</li>
+                                    <li><strong>Conversely:</strong> One <code>SinhVien</code> belongs to only one <code>LopHoc</code>.</li>
+                                    <li><strong>Analogy:</strong> This is a "main lobby" (<code>LopHoc</code>) opening out to many "child rooms" (<code>SinhVien</code>).</li>
+                                </ul>
+
+                                <h4>3. Many-to-Many (N:N) Relationship</h4>
+                                <p>One instance in room A can link to <strong>MANY</strong> instances in room B, and vice versa.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> One <code>SinhVien</code> can enroll in many <code>MonHoc</code>.</li>
+                                    <li><strong>Conversely:</strong> One <code>MonHoc</code> can also be enrolled in by many <code>SinhVien</code>.</li>
+                                    <li><strong>Analogy:</strong> This is a "common hall" (such as a library) where all students and all subjects can "meet" one another.</li>
+                                </ul>
+                                <p><strong>Crucial note:</strong></p>
+                                <p>In practice (when building a database), we cannot directly construct a Many-to-Many "hallway".</p>
+                                <p>We must "break it down" by creating an "intermediate room" (called a <strong>junction table</strong> or <strong>bridge table</strong>).</p>
+                                <ul>
+                                    <li><strong>Example:</strong> To connect <code>SinhVien</code> (N) and <code>MonHoc</code> (N), we create a <code>SinhVien_DangKy_MonHoc</code> table (or <code>BangDiem</code>).</li>
+                                    <li>The blueprint becomes:
+                                        <ul>
+                                            <li><code>SinhVien</code> (1) — (N) <code>BangDiem</code></li>
+                                            <li><code>MonHoc</code> (1) — (N) <code>BangDiem</code></li>
+                                        </ul>
+                                    </li>
+                                    <li>One N:N relationship has been "broken down" into two 1:N relationships.</li>
+                                </ul>
+
+                                <h3>6. From Blueprint (ERD) to Data House (Database)</h3>
+                                <p>And here is the final step when the architect hands the blueprint over to the construction crew. There is a clear 1-to-1 mapping rule:</p>
+                                <ol>
+                                    <li>Each <strong>Entity</strong> → becomes a <strong>Table</strong>.</li>
+                                    <li>Each <strong>Attribute</strong> → becomes a <strong>Column</strong> in that table.</li>
+                                    <li>The <strong>Primary Key</strong> of the entity → becomes the <strong>Primary Key</strong> of the table.</li>
+                                    <li>Each <strong>Relationship</strong> → is implemented via a <strong>Foreign Key</strong> (for 1:1, 1:N) or a <strong>Junction Table</strong> (for N:N).</li>
+                                </ol>
+
+                                <h3>Conclusion</h3>
+                                <p>Why should we spend time on an ERD blueprint?</p>
+                                <p>Because it helps us <strong>communicate</strong> with teammates and clients. It helps us <strong>think clearly</strong> about the logic of the system. And most importantly, it helps us build a "data house" that is <strong>sturdy, well-organized, free of redundancy</strong>, and easy to maintain and scale later on.</p>
+                                <p>Never build a house without a blueprint. And never write database code without a conceptual ERD first!</p>
+                            ` ,
+                            reflectionQuestions: [
+                                {
+                                    question: "Name the three (3) core components that make up an Entity-Relationship Diagram (ERD) mentioned in the lesson.",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">The three core components are:</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li><strong>Entity:</strong> (The "rooms", e.g., <code>SinhVien</code>)</li>
+                                            <li><strong>Attribute:</strong> (The "furniture", e.g., <code>HoTen</code>)</li>
+                                            <li><strong>Relationship:</strong> (The "hallways", e.g., Enroll)</li>
+                                        </ol>
+                                    `
+                                },
+                                {
+                                    question: "When converting from an ERD blueprint to an actual database, what do an \"Entity\" and an \"Attribute\" correspond to?",
+                                    sampleAnswer: `
+                                        <ul style="margin: 6px 0 0; padding-left: 20px;">
+                                            <li>Each <strong>Entity</strong> becomes a <strong>Table</strong>.</li>
+                                            <li>Each <strong>Attribute</strong> becomes a <strong>Column</strong> in that table.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    question: "Why is the relationship between SinhVien and MonHoc Many-to-Many (N:N)?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">Because:</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li>One <code>SinhVien</code> can enroll in many <code>MonHoc</code>.</li>
+                                            <li>Conversely, one <code>MonHoc</code> can also be enrolled in by many <code>SinhVien</code>.</li>
+                                        </ol>
+                                    `
+                                }
+                            ]
                         },
                         quiz: [
                             {
-                                question: "Which constraint ensures that a column value matches a Primary Key in another table?",
-                                options: ["A. NOT NULL", "B. CHECK", "C. FOREIGN KEY", "D. DEFAULT"],
+                                question: "According to the reading, what is the \"Entity-Relationship Model\" (ERD) compared to in house construction?",
+                                options: [
+                                    "A. The construction workers (carrying out the build).",
+                                    "B. Building materials (cement, bricks).",
+                                    "C. The detailed \"architectural blueprint\" of the house.",
+                                    "D. A completed house."
+                                ],
                                 answer: 2
+                            },
+                            {
+                                question: "In the \"blueprint\" of an ERD, which component is compared to \"the rooms\" (e.g., SinhVien, MonHoc) and represented by a rectangle?",
+                                options: [
+                                    "A. Attribute",
+                                    "B. Entity",
+                                    "C. Relationship",
+                                    "D. Primary Key"
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "What does it mean when the attribute MaSinhVien is underlined?",
+                                options: [
+                                    "A. This is the most important attribute.",
+                                    "B. This is a required attribute.",
+                                    "C. This is the \"Primary Key\", used to uniquely identify each record and ensure no two students have duplicate IDs.",
+                                    "D. This is a \"bridge\" connecting to a foreign key."
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "What type of relationship is \"One LopHoc has many SinhVien, but one SinhVien belongs to only one LopHoc\"?",
+                                options: [
+                                    "A. One-to-One (1:1)",
+                                    "B. Many-to-Many (N:N)",
+                                    "C. Undefined relationship",
+                                    "D. One-to-Many (1:N)"
+                                ],
+                                answer: 3
+                            },
+                            {
+                                question: "How is a Many-to-Many (N:N) relationship (e.g., SinhVien - MonHoc) handled when implementing a real database?",
+                                options: [
+                                    "A. We cannot create this relationship.",
+                                    "B. We \"break it down\" by creating an \"intermediate table\" (junction table) in between.",
+                                    "C. We merge SinhVien and MonHoc into a single large table.",
+                                    "D. We use a single Foreign Key."
+                                ],
+                                answer: 1
                             }
                         ]
                     },
@@ -792,13 +992,201 @@
                         title: "Lesson 06 - Entity-Relationship Diagram (ERD)",
                         reading: {
                             title: "Entity-Relationship Diagram (ERD)",
-                            content: `<p>An <strong>ERD</strong> visually illustrates entities and relationships using Crow's Foot notation.</p>`
+                            content: `
+                                <h3>Entity-Relationship Diagram Overview</h3>
+                                <p>In the previous lesson, we explored the concept of the Entity-Relationship (ER) Model. We know that it is the "blueprint design" for the "data house."</p>
+                                <p>Today, we will learn how to draw that blueprint. We will not act as the "construction crew" yet, but rather as the <strong>"architect"</strong>, turning abstract ideas into an <strong>Entity-Relationship Diagram (ERD)</strong>.</p>
+                                <p>Simply put: if ERM is the idea in your head, then ERD is the <strong>A0 architectural drawing on paper</strong> that you hand to the construction crew (the database) to build from.</p>
+
+                                <img src="ls6-sql1.png" alt="ERD Relationship Diagram" style="max-width: 100%; width: auto; max-height: 360px; border-radius: 12px; margin: 18px auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+
+                                <h3>1. Why Do We Need to "Draw" an ERD First?</h3>
+                                <p>You might wonder: <em>"Why don't we jump straight into creating tables (Table) in code for speed?"</em> Well, it's just like building a house without a blueprint—you wouldn't know where to lay the foundation or where to put the walls.</p>
+                                <ol>
+                                    <li><strong>Clear Communication:</strong> An ERD is a "shared language." When a junior developer, a PM (Project Manager), and a client look at it, everyone understands what data the system stores and how things connect. 100% "speaking the same language, no guessing."</li>
+                                    <li><strong>Early Logic Debugging:</strong> When drawing on paper, you quickly spot logic gaps like: <em>"Oh, how can one student belong to two classes?"</em> Catching and fixing data mistakes on paper is 1,000 times cheaper than fixing them after writing 10,000 lines of code (a huge pain).</li>
+                                    <li><strong>Reliable Documentation:</strong> Six months or a year later, when a new teammate joins, you don't have to explain everything from scratch. You just hand them the ERD, and they immediately grasp ~80% of the project's data structure.</li>
+                                </ol>
+
+                                <h3>2. The Basic "Toolkit"</h3>
+                                <p>To draw a basic ERD, we only need 3 core symbols.</p>
+
+                                <h4>1. Entity = Rectangle</h4>
+                                <p>This is the "list" of main nouns—the objects we want to store information about.</p>
+                                <ul>
+                                    <li><strong>Examples:</strong> <code>SinhVien</code>, <code>MonHoc</code>, <code>DonHang</code>, <code>SanPham</code>.</li>
+                                    <li><strong>Analogy on the blueprint:</strong> These are the "Rooms" (the <code>SinhVien</code> room, the <code>MonHoc</code> room).</li>
+                                </ul>
+
+                                <h4>2. Attribute = Oval</h4>
+                                <p>This is the "list" of descriptive properties for an entity.</p>
+                                <ul>
+                                    <li><strong>Examples:</strong> <code>SinhVien</code> can have <code>HoTen</code>, <code>NgaySinh</code>, <code>DiaChi</code>.</li>
+                                    <li><strong>Analogy on the blueprint:</strong> These are the "furniture" or "features" of a room (the <code>SinhVien</code> room has <code>HoTen</code>, <code>NgaySinh</code>...).</li>
+                                </ul>
+                                <p><strong>Special "Key": Primary Key = Underlined Oval</strong></p>
+                                <p>Inside that "room," there must be a special attribute used to identify a record with 100% accuracy—never duplicated.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> <code>MaSinhVien</code>. Names can be duplicated, birthdates can be duplicated, but <code>MaSinhVien</code> is unique.</li>
+                                    <li><strong>Notation:</strong> We underline the attribute name.</li>
+                                    <li><strong>Analogy on the blueprint:</strong> This is the "room number" or "Citizen ID number" of that room.</li>
+                                </ul>
+
+                                <h4>3. Relationship = Diamond</h4>
+                                <p>This is the "list" of verbs—representing the connections between "rooms."</p>
+                                <ul>
+                                    <li><strong>Examples:</strong> <code>SinhVien</code> enrolls in <code>MonHoc</code>, <code>GiaoVien</code> teaches <code>LopHoc</code>.</li>
+                                    <li><strong>Analogy on the blueprint:</strong> These are the "doors" or "hallways" connecting the rooms.</li>
+                                </ul>
+
+                                <h3>3. "Traffic Rules" on the Blueprint (Cardinality)</h3>
+                                <p>After drawing the rooms and hallways, we must ask: are these "hallways" one-way or two-way? Can 1 person go or many people go?</p>
+                                <p>That is <strong>Cardinality</strong>—defining the "quantity" rules for a relationship.</p>
+
+                                <h4>1. One-to-One (1:1) Relationship</h4>
+                                <ul>
+                                    <li><strong>Definition:</strong> One instance in A can link to <strong>at most one</strong> instance in B, and vice versa.</li>
+                                    <li><strong>Everyday analogy:</strong> "Monogamous marriage" (in this system). One <code>NguoiChong</code> has only one <code>NguoiVo</code>, and one <code>NguoiVo</code> has only one <code>NguoiChong</code>.</li>
+                                    <li><strong>Technical example:</strong> One <code>User</code> has one <code>Profile</code> (user profile).</li>
+                                </ul>
+
+                                <h4>2. One-to-Many (1:N) Relationship</h4>
+                                <ul>
+                                    <li><strong>Definition:</strong> One instance in A can link to <strong>many</strong> instances in B, while one instance in B links to only <strong>one</strong> instance in A.</li>
+                                    <li><strong>Everyday analogy:</strong> "Mother and Children." One <code>NguoiMe</code> can have many <code>NguoiCon</code>, while one <code>NguoiCon</code> (in this database model) has only one <code>NguoiMe</code> (biological mother).</li>
+                                    <li><strong>Technical example:</strong> This is the most common type!
+                                        <ul>
+                                            <li>One <code>LopHoc</code> has many <code>SinhVien</code>.</li>
+                                            <li>One <code>SinhVien</code> belongs to only one <code>LopHoc</code>.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Notation (Crow's Foot):</strong> Uses Crow's Foot notation. "One" is marked by a single line (<code>|</code>); "Many" is marked by a "crow's foot" prong.</li>
+                                </ul>
+
+                                <h4>3. Many-to-Many (N:N) Relationship</h4>
+                                <ul>
+                                    <li><strong>Definition:</strong> One instance in A can link to <strong>many</strong> instances in B, and vice versa.</li>
+                                    <li><strong>Everyday analogy:</strong> "Students and Courses."
+                                        <ul>
+                                            <li>One <code>SinhVien</code> can enroll in many <code>MonHoc</code>.</li>
+                                            <li>One <code>MonHoc</code> can also be taken by many <code>SinhVien</code>.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+
+                                <h3>4. The "Twist": Handling Many-to-Many (N:N)</h3>
+                                <p>This is a classic "pitfall" in database design.</p>
+                                <p>In practice, when creating tables (Table), we <strong>cannot</strong> build a direct Many-to-Many relationship. Doing so would be like building 100 hallways connecting 10 rooms to 10 other rooms—total chaos!</p>
+                                <p><strong>Solution:</strong> We "break it down" (<code>break</code>).</p>
+                                <p>We build a "shared room" (or "transit lounge") in the middle.</p>
+                                <ul>
+                                    <li><strong>Example:</strong> To connect <code>SinhVien</code> (N) and <code>MonHoc</code> (N), we create a "room" called <code>BangDiem</code> (or <code>SinhVien_MonHoc</code>).</li>
+                                    <li><strong>How to do it:</strong>
+                                        <ol>
+                                            <li>Create the <code>BangDiem</code> table.</li>
+                                            <li>Link <code>SinhVien</code> to <code>BangDiem</code> (<strong>1:N</strong>). (One <code>SinhVien</code> can have many grade rows).</li>
+                                            <li>Link <code>MonHoc</code> to <code>BangDiem</code> (<strong>1:N</strong>). (One <code>MonHoc</code> can have many grade rows).</li>
+                                        </ol>
+                                    </li>
+                                </ul>
+                                <p>Thus, one messy N:N relationship has been "broken down" into two clean 1:N relationships. That <code>BangDiem</code> table is also where you store "extra" data, such as <code>DiemSo</code> or <code>NgayThi</code>.</p>
+
+                                <h3>5. From Blueprint to Implementation</h3>
+                                <p>Finally, when finalizing the ERD, the backend developer will "translate" it into a real database as follows:</p>
+                                <ul>
+                                    <li><strong>Rectangle (Entity)</strong> → becomes a <strong>Table</strong>.</li>
+                                    <li><strong>Oval (Attribute)</strong> → becomes a <strong>Column</strong> inside that table.</li>
+                                    <li><strong>Underlined Oval (Primary Key)</strong> → becomes the <strong>Primary Key</strong> of that table.</li>
+                                    <li><strong>Diamond (Relationship)</strong> → is implemented via a <strong>Foreign Key</strong> (for 1:1 or 1:N) or a <strong>Junction Table</strong> (for N:N).</li>
+                                </ul>
+
+                                <h3>Closing Note</h3>
+                                <p>A first ERD is rarely 100% perfect. It may look "theoretical" right now, but you will see its real value in 1–2 months when you look back at the ERD for your project and feel relieved you drew it before writing code.</p>
+                                <p>Start sketching a few simple ones around you: a personal expense app (entities like <code>DanhMuc</code>, <code>GiaoDich</code>) or a mini library. That is the best way to train your "architect mindset."</p>
+                            ` ,
+                            reflectionQuestions: [
+                                {
+                                    question: "When \"translating\" the ERD blueprint into an actual database, what do the main components (Entity, Attribute, Many-to-Many Relationship) correspond to?",
+                                    sampleAnswer: `
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li><strong>Entity</strong> (rectangle, e.g., <code>SinhVien</code>) becomes a <strong>Table</strong>.</li>
+                                            <li><strong>Attribute</strong> (oval, e.g., <code>HoTen</code>) becomes a <strong>Column</strong> in that table.</li>
+                                            <li><strong>Many-to-Many (N:N) Relationship</strong> (diamond, e.g., <code>SinhVien</code>–<code>MonHoc</code>) is "broken down" into a <strong>Junction Table</strong> (intermediate table).</li>
+                                        </ol>
+                                    `
+                                },
+                                {
+                                    question: "The reading mentions catching \"logic errors\" early thanks to an ERD. Try coming up with an example of a \"logic error\" that can be spotted when drawing an ERD (based on the examples in the lesson).",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0; font-style: italic;">(Students can answer in various ways; here is a sample answer):</p>
+                                        <p style="margin: 6px 0;">One logic error could be:</p>
+                                        <p style="margin: 6px 0;">When looking at the relationship between <code>SinhVien</code> and <code>LopHoc</code>: If you mistakenly define it as Many-to-Many (N:N), it would mean <em>"One student can belong to many classes"</em> and <em>"One class has many students."</em></p>
+                                        <p style="margin: 6px 0;">Looking back at the business rule, you immediately notice: <em>"According to school rules, a student can only belong to 1 official class."</em> From there, you fix the relationship to One-to-Many (1:N) (<code>LopHoc</code> (1) — (N) <code>SinhVien</code>).</p>
+                                    `
+                                },
+                                {
+                                    question: "The relationship between SinhVien and MonHoc is defined as Many-to-Many (N:N). Can you briefly explain why?",
+                                    sampleAnswer: `
+                                        <p style="margin: 6px 0;">Because:</p>
+                                        <ol style="margin: 4px 0 0; padding-left: 20px;">
+                                            <li>One <code>SinhVien</code> can enroll in <strong>many</strong> <code>MonHoc</code> (e.g., Math, Physics, Chemistry).</li>
+                                            <li>Conversely, one <code>MonHoc</code> (e.g., Math) can also be studied by <strong>many</strong> <code>SinhVien</code>.</li>
+                                        </ol>
+                                        <p style="margin: 6px 0;">(Since both sides are "many," it is a Many-to-Many relationship).</p>
+                                    `
+                                }
+                            ]
                         },
                         quiz: [
                             {
-                                question: "In Crow's Foot ERD notation, what does the three-pronged fork symbol represent?",
-                                options: ["A. Zero", "B. One", "C. Many", "D. Primary Key"],
+                                question: "According to the reading, what is the main purpose of using the \"architectural blueprint\" (ERD) as a \"common language\"?",
+                                options: [
+                                    "A. To make the database run faster.",
+                                    "B. To automatically write code for developers.",
+                                    "C. To enable communication across the team (developers, PM, clients), catch logic errors early, and serve as documentation.",
+                                    "D. To completely replace writing SQL."
+                                ],
                                 answer: 2
+                            },
+                            {
+                                question: "In the ERD drawing \"toolkit,\" what do the three symbols—Rectangle, Oval, and Diamond—represent in order?",
+                                options: [
+                                    "A. Table, Column, and Row.",
+                                    "B. Primary Key, Foreign Key, and Junction Table.",
+                                    "C. Entity, Attribute, and Relationship.",
+                                    "D. Database, Table, and Data Type."
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "What special meaning does an underlined attribute (e.g., MaSinhVien) have?",
+                                options: [
+                                    "A. It is an optional attribute.",
+                                    "B. It is the Primary Key, used to uniquely identify records and never be duplicated.",
+                                    "C. It is a descriptive attribute (like HoTen).",
+                                    "D. It is a Foreign Key used to link with another table."
+                                ],
+                                answer: 1
+                            },
+                            {
+                                question: "What type of relationship is \"One LopHoc has many SinhVien, but one SinhVien only belongs to one LopHoc\"?",
+                                options: [
+                                    "A. Many-to-Many (N:N)",
+                                    "B. One-to-One (1:1)",
+                                    "C. One-to-Many (1:N)",
+                                    "D. Undefined relationship"
+                                ],
+                                answer: 2
+                            },
+                            {
+                                question: "What is the \"twist\" when handling a Many-to-Many (N:N) relationship such as SinhVien - MonHoc when \"implementing\" the database?",
+                                options: [
+                                    "A. We must merge SinhVien and MonHoc into a single table.",
+                                    "B. We \"break\" it by creating a \"junction table\" (e.g., BangDiem), turning one N:N relationship into two 1:N relationships.",
+                                    "C. We cannot implement this relationship in practice.",
+                                    "D. We only need to draw a diamond connecting the two entities and the database will figure it out automatically."
+                                ],
+                                answer: 1
                             }
                         ]
                     },
@@ -1165,7 +1553,7 @@
             viewer.innerHTML = `
                 <div class="quiz-stepper-wrapper">
                     <div class="quiz-result-screen">
-                        <div class="result-trophy">🤖🎉</div>
+                        <div class="result-trophy">Nice try!</div>
                         <div class="score-pill-box">
                             <span class="score-pill-label">Total Score</span>
                             <span class="score-pill-value">${score100}/100</span>
